@@ -63,7 +63,7 @@ def main(config):
     print("Counting Tokens Per Record")
     full_dataset = full_dataset.map(lambda x: count_tokens_batched(tokenizer, x), num_proc=config.num_procs, batched=True, batch_size=config.batch_size)
 
-    print(f"Determing number of records which total {config.num_tokens} tokens")
+    print(f"Determining number of records which total {config.num_tokens} tokens")
     running_token_count = 0
     current_index = 0
     token_counts = full_dataset["num_tokens"]
@@ -78,7 +78,7 @@ def main(config):
     if reached_target_token_count:
         print(f"The first {current_index} samples of the dataset total {running_token_count} tokens")
     else:
-        print(f"The entire dataset only makes up {token_counts} tokens")
+        print(f"The entire dataset only makes up {running_token_count} tokens")
 
     results_dict = {
         "reached_target_token_count": reached_target_token_count,
